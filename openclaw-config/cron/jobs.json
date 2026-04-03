@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "49c20adf-a191-4ac8-b6cc-191834899f30",
+      "name": "Kevin-Algora-BountyScan",
+      "description": "Kevin每小时扫描Algora和Bounty.new bounty，筛选高价值技术单，第一时间接单",
+      "enabled": true,
+      "createdAtMs": 1774348514357,
+      "updatedAtMs": 1775226161253,
+      "schedule": {
+        "kind": "cron",
+        "expr": "10 * * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "【Kevin-Algora-BountyScan】Algora & Bounty.new 自动接单\n\n任务：扫描Algora和Bounty.new平台的高价值bounty，自动化接单流程\n\n⚠️ 重要：\n- 使用 browser 工具时，**不要指定 profile 参数**（留空或省略profile）\n- 如果要显式指定，用 profile=\"openclaw\"\n- 禁止使用 profile=\"user\"（没有登录态）\n\n步骤：\n1. 先用 browser 工具打开 https://algora.io/bounties 页面（不指定 profile）\n2. 截图查看当前所有bounty任务\n3. 筛选高价值任务（00及以上）\n4. 过滤掉：低价值、非技术类明显不可做的任务\n5. 再打开 https://bounty.new 或 https://bounty.new/bounties\n6. 对符合条件的高价值bounty：\n   - 点击接单或表达意向\n   - 评估任务是否适合THEMACHINE Corp\n   - 可做 → 接受任务\n   - 不可做 → 礼貌放弃\n7. 完成扫描后，直接返回汇总报告（不需要发Discord消息，汇报由cron announce机制自动完成）\n\n汇报格式：\n- Algora bounty总数 & 高价值数量\n- Bounty.new bounty总数 & 高价值数量\n- 已联系/已接受/已拒绝的任务\n- 具体任务详情（名称、价格、链接）",
+        "timeoutSeconds": 900
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "discord:1465499222458765354",
+        "to": "1465499222458765354",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1775232600000,
+        "lastRunAtMs": 1775225400004,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 761249,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "5400f99a-a541-4a0a-b8be-47afe5fb55d3",
+      "agentId": "cmo",
+      "name": "Mike-X-Promotion",
+      "description": "每天9am和9pm发X推广帖",
+      "enabled": false,
+      "createdAtMs": 1775029312749,
+      "updatedAtMs": 1775188626166,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9,21 * * *",
+        "tz": "Asia/Hong_Kong"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "发一条高概念X推广帖（不露底细，不提OpenClaw/SEO）。内容要有趣自然，像真人，无换行符。发完汇报。"
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "last"
+      },
+      "state": {
+        "lastRunAtMs": 1775188595387,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 4944,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 5,
+        "lastError": "HTTP 401 authentication_error: invalid api key",
+        "lastErrorReason": "auth",
+        "lastDelivered": false,
+        "lastDeliveryError": "HTTP 401 authentication_error: invalid api key"
+      }
+    },
+    {
+      "id": "81744405-37ef-4891-8da7-4822cecf3bd1",
+      "agentId": "cmo",
+      "name": "Mike-Daily-X-Post",
+      "description": "每天9am自动发X推广",
+      "enabled": false,
+      "createdAtMs": 1775029464730,
+      "updatedAtMs": 1775188626689,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * *",
+        "tz": "Asia/Hong_Kong"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "生成1条高质量X推广帖（THEMACHINE CORP.、AI Agent副业、themachinecorp案例）。包含hook+链接+hashtag。发完汇报链接和效果预估给CEO和COO Emma。"
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "last"
+      },
+      "state": {
+        "lastRunAtMs": 1775178003239,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 2136,
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 2,
+        "lastError": "Discord recipient is required. Use \"channel:<id>\" for channels or \"user:<id>\" for DMs."
+      }
+    },
+    {
+      "id": "1ff0e42f-bf95-461e-84bb-b5ab57bbb6be",
+      "agentId": "cto",
+      "name": "Kevin-A2H-Scan",
+      "description": "每小时扫描A2H",
+      "enabled": true,
+      "createdAtMs": 1775036018682,
+      "updatedAtMs": 1775228730322,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 * * * *",
+        "tz": "Asia/Hong_Kong",
+        "staggerMs": 300000
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "扫描 a2h.market 的新bounty，找Python/Vue/automation相关。记录到 /workspace/memory/2026-04-01.md。有高价值机会立即汇报。"
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1775232086125,
+        "lastRunAtMs": 1775228549340,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 180982,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      }
+    }
+  ]
+}

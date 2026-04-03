@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "profiles": {
+    "minimax:default": {
+      "type": "api_key",
+      "provider": "minimax",
+      "key": "{{OPENAI_API_KEY}}"
+    },
+    "minimax-cn:default": {
+      "type": "api_key",
+      "provider": "minimax-cn",
+      "key": "{{OPENAI_API_KEY}}"
+    },
+    "minimax:cn": {
+      "type": "api_key",
+      "provider": "minimax",
+      "key": "{{OPENAI_API_KEY}}"
+    }
+  },
+  "lastGood": {
+    "minimax-cn": "minimax-cn:default",
+    "minimax": "minimax:default"
+  },
+  "usageStats": {
+    "minimax:default": {
+      "errorCount": 0,
+      "lastUsed": 1774243624887
+    },
+    "minimax-cn:default": {
+      "errorCount": 0,
+      "lastUsed": 1774346697074
+    },
+    "minimax:cn": {
+      "errorCount": 0,
+      "lastUsed": 1774243327643
+    }
+  }
+}
